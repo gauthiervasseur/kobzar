@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kobzar · present Marp decks on two screens</title>
+  <meta name="description" content="Kobzar runs a Marp HTML deck as a real two-screen talk: slides for the room, notes, next slide and timer for you, a live red pen, a student picker and a handout PDF. Free Mac app.">
+  <meta property="og:title" content="Kobzar · present Marp decks on two screens">
+  <meta property="og:description" content="Slides for the room. Notes, next slide and timer for you. A red pen that shows on both screens.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#download">Skip to download</a>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top"><img src="assets/icon-64.png" alt="" width="32" height="32"><span>KOBZAR</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">FEATURES</a>
+      <a href="#how">HOW TO PLAY</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#download">DOWNLOAD</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <img class="hero-sprite icon" src="assets/icon-512.png" alt="Kobzar's icon: a kobza, the Ukrainian bard's lute, in front of a neon slide screen showing a sunset" width="200" height="200">
+        <p class="eyebrow blink">INSERT DECK TO CONTINUE</p>
+        <h1 class="logo sun">KOBZAR</h1>
+        <p class="tagline">Your Marp deck, played on two screens.<br>Slides for the room. Notes, next slide and timer for you.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary big" href="#download">DOWNLOAD v<span data-version>1.0.0</span></a>
+          <a class="btn big" href="#how">HOW TO PLAY ▶</a>
+        </div>
+        <p class="fineprint">FREE · MAC APP · APPLE SILICON &amp; INTEL · FOR DECKS EXPORTED WITH MARP</p>
+      </div>
+      <figure class="cabinet">
+        <div class="cabinet-marquee">2 PLAYERS · AUDIENCE VS PRESENTER</div>
+        <div class="cabinet-screen">
+          <div class="stage" role="img" aria-label="Kobzar running: the audience screen shows a slide with red pen marks; the presenter screen shows the same slide, the next slide, speaker notes, a timer, the student to call on, and a strip of slide thumbnails">
+            <div class="scr">
+              <span class="scr-label">AUDIENCE SCREEN</span>
+              <div class="slide">
+                <h4>Why clean data<br>wins</h4>
+                <ul><li>Fewer surprises</li><li>Faster answers</li><li>Trust in the numbers</li></ul>
+                <div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:70%"></i></div>
+                <svg class="pen" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M118 22 C108 18 104 30 112 33 C122 36 132 30 128 22"/>
+                  <path d="M14 62 L62 63"/>
+                  <path d="M90 47 L104 33 M98 33 L104 33 L104 40"/>
+                </svg>
+              </div>
+            </div>
+            <div class="scr pres">
+              <span class="scr-label">PRESENTER SCREEN</span>
+              <div class="pres-box">
+                <div class="pres-top">
+                  <div><small>Current slide</small>
+                    <div class="slide small"><h4>Why clean data<br>wins</h4><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:70%"></i></div>
+                      <svg class="pen" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><path d="M118 22 C108 18 104 30 112 33 C122 36 132 30 128 22"/><path d="M14 62 L62 63"/></svg></div>
+                  </div>
+                  <div><small>Next</small><div class="slide small"><h4>Live demo</h4></div></div>
+                </div>
+                <div class="notes">Ask the room: who has lost a day to a broken spreadsheet? Then show the third bar.</div>
+                <div class="pres-foot">
+                  <span class="timer">12:48</span>
+                  <span class="student">Ask: <b>Olena K.</b> (she/her) · Analyst</span>
+                </div>
+              </div>
+            </div>
+            <div class="strip" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ======================================================== FEATURES -->
+    <section class="section" id="features">
+      <h2 class="section-title"><span>SELECT YOUR POWER-UP</span></h2>
+      <p class="lede">Marp turns Markdown into great slides. Kobzar adds the stage: two screens, a pen, and a class to talk to.</p>
+      <div class="cards">
+        <article class="card c-cyan">
+          <div class="card-icon" aria-hidden="true">⇆</div>
+          <h3>TWO SCREENS IN SYNC</h3>
+          <p>The slides fill the projector. Your screen shows the current and next slide, your notes and a timer, using Marp's own presenter view. Move on one and both follow.</p>
+        </article>
+        <article class="card c-magenta">
+          <div class="card-icon" aria-hidden="true">✎</div>
+          <h3>LIVE RED PEN</h3>
+          <p>Press <b>⌘⇧D</b> and draw on your screen. Every stroke appears on the projector at once. <b>⌘⇧X</b> wipes it clean.</p>
+        </article>
+        <article class="card c-yellow">
+          <div class="card-icon" aria-hidden="true">▤</div>
+          <h3>SLIDE STRIP</h3>
+          <p>A strip of real thumbnails sits under your screen. Click any slide to jump there on both screens. Drag it, resize it, or keep it on top.</p>
+        </article>
+        <article class="card c-green">
+          <div class="card-icon" aria-hidden="true">☺</div>
+          <h3>WHO'S NEXT?</h3>
+          <p>Load a class list (CSV from Excel, Numbers or Sheets). Your screen shows one student to ask, with pronouns and job, changing every 3 minutes. <b>S</b> skips. The room never sees it.</p>
+        </article>
+        <article class="card c-cyan">
+          <div class="card-icon" aria-hidden="true">▼</div>
+          <h3>HANDOUT PDF</h3>
+          <p>Pick slides, or one click for <b>the ones you actually presented</b>, and export a print-sharp PDF to send after class.</p>
+        </article>
+        <article class="card c-magenta">
+          <div class="card-icon" aria-hidden="true">■</div>
+          <h3>BLACKOUT &amp; SMART SCREENS</h3>
+          <p><b>B</b> blacks out the projector while you keep your notes. Kobzar finds the external screen by itself and copes when cables come and go.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================= HOW TO PLAY -->
+    <section class="section alt" id="how">
+      <h2 class="section-title"><span>HOW TO PLAY</span></h2>
+      <ol class="steps howto">
+        <li class="step">
+          <div class="step-num">1</div>
+          <h3>EXPORT YOUR DECK</h3>
+          <p>Write your slides in Markdown and export them to HTML with Marp (the VS Code extension or the command line). Put speaker notes in <code>&lt;!-- comments --&gt;</code>.</p>
+          <pre class="cmd">npx @marp-team/marp-cli talk.md -o talk.html</pre>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <h3>OPEN IT IN KOBZAR</h3>
+          <p>Plug in the projector and launch Kobzar: it asks for the deck. Or right-click the <code>.html</code> file and choose <b>Open With › Kobzar</b>.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <h3>PLAY!</h3>
+          <p>Slides go full screen on the projector and the presenter view opens on your laptop. Present with the arrow keys or a remote, draw, call on students.</p>
+        </li>
+      </ol>
+      <div class="controls">
+        <h3>CONTROLS</h3>
+        <ul>
+          <li><kbd>← →</kbd> previous / next slide (remotes work too)</li>
+          <li><kbd>CLICK</kbd> a thumbnail: jump to that slide</li>
+          <li><kbd>⌘⇧D</kbd> pen on / off</li>
+          <li><kbd>⌘⇧X</kbd> clear the drawing</li>
+          <li><kbd>B</kbd> black out the projector</li>
+          <li><kbd>S</kbd> next student</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================== DOWNLOAD -->
+    <section class="section" id="download">
+      <h2 class="section-title"><span>GET KOBZAR</span></h2>
+      <p class="lede">Version <span data-version>1.0.0</span>, for Mac. Pick the cartridge for your processor: Apple menu › About This Mac › Chip.</p>
+      <div class="platforms single">
+        <article class="platform">
+          <img src="assets/icon-128.png" alt="" width="80" height="80" class="dl-icon">
+          <h3>APPLE SILICON</h3>
+          <p class="dl-meta">.DMG · 105 MB</p>
+          <p class="platform-for">M1, M2, M3, M4 and later</p>
+          <a class="btn btn-primary big" href="https://github.com/gauthiervasseur/kobzar/releases/latest/download/Kobzar-arm64.dmg">DOWNLOAD ▼</a>
+        </article>
+        <article class="platform p-zip">
+          <img src="assets/icon-128.png" alt="" width="80" height="80" class="dl-icon">
+          <h3>INTEL MAC</h3>
+          <p class="dl-meta">.DMG · 112 MB</p>
+          <p class="platform-for">Macs with an Intel processor</p>
+          <a class="btn big" href="https://github.com/gauthiervasseur/kobzar/releases/latest/download/Kobzar-x64.dmg">DOWNLOAD ▼</a>
+        </article>
+      </div>
+      <div class="download dl-extra">
+        <ol class="install">
+          <li><b>Open</b> the .dmg and drag Kobzar onto Applications.</li>
+          <li><b>Launch</b> Kobzar and pick a Marp HTML deck.</li>
+        </ol>
+        <details class="gatekeeper">
+          <summary>FIRST LAUNCH: "APPLE COULD NOT VERIFY…"</summary>
+          <p>Kobzar isn't notarized by Apple yet, so macOS asks you to confirm once. Click <b>Done</b>, open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to Kobzar. You won't be asked again.</p>
+        </details>
+        <div class="dl-grid" style="margin-top:26px">
+          <div>
+            <h3>PRIVATE</h3>
+            <p>Your deck and class list stay on your Mac. Nothing is uploaded, no account needed.</p>
+          </div>
+          <div>
+            <h3>NEEDS</h3>
+            <p>macOS 12 or later, and a deck exported to HTML by Marp. One screen works too.</p>
+          </div>
+          <div>
+            <h3>ALL VERSIONS</h3>
+            <p>Release notes and older builds are on <a href="https://github.com/gauthiervasseur/kobzar/releases">GitHub</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ ABOUT -->
+    <section class="section about" id="faq">
+      <div class="about-box">
+        <img src="assets/icon-256.png" alt="" width="120" height="120" class="about-sprite" style="image-rendering:auto">
+        <div>
+          <h2>WHY "KOBZAR"?</h2>
+          <p><b lang="uk">Кобзар</b> (KOB-zar) is the wandering bard of Ukrainian tradition, who held a crowd with songs and stories played on the kobza. It is also the title of Taras Shevchenko's best-known book. Anyone standing in front of a room with a story to tell is a kobzar.</p>
+          <h3>FAQ</h3>
+          <dl class="faq">
+            <dt>Does it work with PowerPoint or Keynote files?</dt><dd>No. Kobzar plays HTML decks exported by Marp, so your slides stay plain Markdown.</dd>
+            <dt>Where do my speaker notes come from?</dt><dd>From the HTML comments in your Markdown. Marp puts them in the presenter view.</dd>
+            <dt>What goes in the class list?</dt><dd>A CSV with first name, last name, pronouns and field of work. English or French headers, commas or semicolons. Kobzar remembers the last list you loaded.</dd>
+            <dt>Images in my deck don't show.</dt><dd>Keep them where the deck expects them: Kobzar reads files relative to the HTML file, as your browser would.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="blink">GAME OVER? PRESS → FOR THE NEXT SLIDE</p>
+    <p>KOBZAR v<span data-version>1.0.0</span> · MADE BY DATAWISE ACADEMY · Built on Electron and Marp · Fonts: Press Start 2P &amp; VT323 (SIL OFL)</p>
+  </footer>
+
+  <div class="crt" aria-hidden="true"></div>
+  <div id="cheat" class="cheat" hidden>★ STANDING OVATION ★</div>
+
+  <script>
+  {
+    // You know the code.
+    const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let pos = 0;
+    window.addEventListener('keydown', function (e) {
+      pos = e.key === seq[pos] ? pos + 1 : (e.key === seq[0] ? 1 : 0);
+      if (pos === seq.length) {
+        pos = 0;
+        const c = document.getElementById('cheat'); c.hidden = false;
+        setTimeout(function () { c.hidden = true; }, 2200);
+      }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+appId: com.datawiseacademy.kobzar
+productName: Kobzar
+directories:
+  output: dist
+  buildResources: build
+files:
+  - package.json
+  - src/**/*
+mac:
+  target: dmg
+  artifactName: Kobzar-${arch}.${ext}
+  icon: build/icon.icns
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  category: public.app-category.productivity
+  extendInfo:
+    CFBundleDocumentTypes:
+      - CFBundleTypeName: HTML Slide Deck
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes:
+          - public.html
+dmg:
+  title: Kobzar ${version}
+afterPack: scripts/adhoc-sign.mjs

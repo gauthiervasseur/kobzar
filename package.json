@@ -1,0 +1,18 @@
+{
+  "name": "kobzar",
+  "productName": "Kobzar",
+  "version": "1.0.0",
+  "description": "Kobzar runs a Marp-exported HTML deck as a dual-screen presentation with live synced annotation.",
+  "author": "Gauthier Vasseur",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --arm64 --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

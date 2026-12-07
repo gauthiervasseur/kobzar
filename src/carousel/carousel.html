@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';"
+    />
+    <title>Slides</title>
+    <style>
+      :root {
+        --bg: #141414;
+        --tile: #1f1f1f;
+        --accent: #0288d1;
+        --text: #9a9a9a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        font: 11px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        color: var(--text);
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      /* Thin strip along the top: the only area that drags the window, since
+         tiles must stay clickable. Frameless windows have no title bar. */
+      #handle {
+        flex: 0 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-app-region: drag;
+        cursor: move;
+        background: #1a1a1a;
+      }
+      #handle::before {
+        content: "";
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: #ffffff33;
+      }
+      #handle:hover::before {
+        background: #ffffff77;
+      }
+      #strip {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+      }
+      #strip::-webkit-scrollbar {
+        height: 6px;
+      }
+      #strip::-webkit-scrollbar-thumb {
+        background: #ffffff33;
+        border-radius: 3px;
+      }
+      #strip::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .tile {
+        position: relative;
+        flex: 0 0 auto;
+        height: 100%;
+        border: 2px solid transparent;
+        border-radius: 3px;
+        background: var(--tile);
+        padding: 0;
+        overflow: hidden;
+        transition: border-color 0.12s linear, transform 0.12s ease;
+      }
+      .tile:hover {
+        border-color: #999;
+      }
+      .tile:active {
+        transform: scale(0.97);
+      }
+      .tile.current {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .tile img {
+        display: block;
+        height: 100%;
+        width: auto;
+        pointer-events: none;
+      }
+      .tile .num {
+        position: absolute;
+        right: 2px;
+        bottom: 1px;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: #000000b3;
+        color: #fff;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+      .tile.current .num {
+        background: var(--accent);
+      }
+      #status {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        letter-spacing: 0.02em;
+      }
+      #status.hidden,
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="handle" title="Drag to move · drag an edge to resize"></div>
+    <div id="status">Rendering slide thumbnails…</div>
+    <div id="strip" hidden></div>
+
+    <script>
+      (function () {
+        var strip = document.getElementById("strip");
+        var status = document.getElementById("status");
+        var tiles = [];
+        var current = -1;
+        var rendered = "";
+
+        function renderTiles(state) {
+          var urls = (state && state.urls) || [];
+          var signature = urls.join("|");
+          if (signature === rendered) return;
+          rendered = signature;
+
+          strip.textContent = "";
+          tiles = [];
+
+          if (urls.length === 0) {
+            status.textContent = state && state.ready
+              ? "No thumbnails available for this deck."
+              : "Rendering slide thumbnails…";
+            status.classList.remove("hidden");
+            strip.hidden = true;
+            return;
+          }
+
+          status.classList.add("hidden");
+          strip.hidden = false;
+
+          urls.forEach(function (url, i) {
+            var tile = document.createElement("button");
+            tile.className = "tile";
+            tile.type = "button";
+            tile.title = "Go to slide " + (i + 1);
+
+            var img = document.createElement("img");
+            img.src = url;
+            img.alt = "Slide " + (i + 1);
+            img.draggable = false;
+            tile.appendChild(img);
+
+            var num = document.createElement("span");
+            num.className = "num";
+            num.textContent = String(i + 1);
+            tile.appendChild(num);
+
+            tile.addEventListener("click", function () {
+              window.carousel.jumpTo(i);
+            });
+
+            strip.appendChild(tile);
+            tiles.push(tile);
+          });
+
+          var restore = current;
+          current = -1;
+          setCurrent(restore < 0 ? 0 : restore);
+        }
+
+        function setCurrent(index) {
+          if (index === current) return;
+          if (tiles[current]) tiles[current].classList.remove("current");
+          current = index;
+          var tile = tiles[current];
+          if (!tile) return;
+          tile.classList.add("current");
+          // Keep the active slide in view without yanking the whole page.
+          var stripRect = strip.getBoundingClientRect();
+          var tileRect = tile.getBoundingClientRect();
+          if (tileRect.left < stripRect.left + 8) {
+            strip.scrollLeft += tileRect.left - stripRect.left - 8;
+          } else if (tileRect.right > stripRect.right - 8) {
+            strip.scrollLeft += tileRect.right - stripRect.right + 8;
+          }
+        }
+
+        window.carousel.onThumbnails(renderTiles);
+        window.carousel.onCurrentIndex(setCurrent);
+
+        window.carousel.getThumbnails().then(renderTiles);
+        window.carousel.getCurrentIndex().then(setCurrent);
+
+        // Horizontal scroll from a vertical trackpad gesture.
+        strip.addEventListener(
+          "wheel",
+          function (e) {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              strip.scrollLeft += e.deltaY;
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+      })();
+    </script>
+  </body>
+</html>
