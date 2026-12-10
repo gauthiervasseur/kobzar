@@ -1,7 +1,7 @@
 {
   "name": "kobzar",
   "productName": "Kobzar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Kobzar runs a Marp-exported HTML deck as a dual-screen presentation with live synced annotation.",
   "author": "Gauthier Vasseur",
   "license": "UNLICENSED",

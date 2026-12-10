@@ -454,7 +454,7 @@ if (window.top === window.self) {
     }
   `
 
-  /** @type {{first:string,last:string,pronouns:string,field:string}|null} */
+  /** @type {{first:string,last:string,pronouns:string,field:string,company:string}|null} */
   let studentState = null
   /** @type {HTMLElement|null} */ let studentEl = null
   let studentReady = false
@@ -498,7 +498,7 @@ if (window.top === window.self) {
 
     const s = studentState
     studentEl.querySelector('.name').textContent = [s.first, s.last].filter(Boolean).join(' ')
-    studentEl.querySelector('.meta').textContent = [s.pronouns, s.field].filter(Boolean).join(' · ')
+    studentEl.querySelector('.meta').textContent = [s.pronouns, s.field, s.company].filter(Boolean).join(' · ')
     studentEl.hidden = false
     root.style.setProperty('--mp-student-h', `${studentEl.offsetHeight}px`)
   }

@@ -108,7 +108,7 @@ const presentedIndices = new Set()
 
 const STUDENT_ROTATE_MS = 3 * 60 * 1000
 
-/** @type {Array<{first:string,last:string,pronouns:string,field:string}>} */
+/** @type {Array<{first:string,last:string,pronouns:string,field:string,company:string}>} */
 let students = []
 /** Shuffle bag: everyone is called once before anyone is called again. */
 let studentBag = []
@@ -956,7 +956,7 @@ function loadStudents(filePath, { quiet = false } = {}) {
     if (!quiet) {
       dialog.showErrorBox(
         'No students found',
-        'Expected a CSV with columns for first name, last name, pronouns and field of work.'
+        'Expected a CSV with columns for first name, last name, pronouns, field of work and company.'
       )
     }
     return false

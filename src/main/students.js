@@ -6,7 +6,7 @@
  * a UTF-8 BOM, non-UTF-8 (Latin-1) exports, quoted fields with embedded
  * delimiters/newlines, and English or French header names. With no
  * recognizable header row, columns are taken positionally:
- * first name, last name, pronouns, field of work.
+ * first name, last name, pronouns, field of work, company.
  */
 
 const HEADER_ALIASES = {
@@ -17,7 +17,11 @@ const HEADER_ALIASES = {
   field: [
     'fieldofwork', 'field', 'work', 'occupation', 'job', 'jobtitle', 'title',
     'role', 'profession', 'industry', 'department', 'domain', 'domaine',
-    'metier', 'fonction', 'secteur', 'poste',
+    'metier', 'fonction', 'secteur', 'poste', 'libelleduposte', 'libelle',
+  ],
+  company: [
+    'company', 'companyname', 'organization', 'organisation', 'employer',
+    'firm', 'business', 'entreprise', 'societe', 'employeur',
   ],
 }
 
@@ -113,7 +117,7 @@ function mapHeader(headerRow) {
 
 /**
  * @param {Buffer} buffer raw file bytes
- * @returns {Array<{first:string, last:string, pronouns:string, field:string}>}
+ * @returns {Array<{first:string, last:string, pronouns:string, field:string, company:string}>}
  */
 function parseStudentsCsv(buffer) {
   const text = decode(buffer)
@@ -121,7 +125,7 @@ function parseStudentsCsv(buffer) {
   if (rows.length === 0) return []
 
   const header = mapHeader(rows[0])
-  const map = header || { first: 0, last: 1, pronouns: 2, field: 3 }
+  const map = header || { first: 0, last: 1, pronouns: 2, field: 3, company: 4 }
   const data = header ? rows.slice(1) : rows
   const at = (row, i) => (i === undefined ? '' : row[i] || '')
 
@@ -130,7 +134,13 @@ function parseStudentsCsv(buffer) {
       let first = at(row, map.first)
       const last = at(row, map.last)
       if (!first && !last && map.full !== undefined) first = at(row, map.full)
-      return { first, last, pronouns: at(row, map.pronouns), field: at(row, map.field) }
+      return {
+        first,
+        last,
+        pronouns: at(row, map.pronouns),
+        field: at(row, map.field),
+        company: at(row, map.company),
+      }
     })
     .filter((s) => s.first || s.last)
 }
